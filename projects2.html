@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Projects — Arkhan Game Portfolio</title>
+  <link rel="stylesheet" href="porto2.css"/>
+  <style>
+    .filter-bar { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:32px; }
+    .filter-btn { font-family:var(--pixel); font-size:8px; letter-spacing:1px; padding:9px 18px; border:1px solid rgba(0,229,255,0.2); background:transparent; color:rgba(240,234,255,0.45); transition:all 0.2s; cursor:pointer; }
+    .filter-btn.on, .filter-btn:hover { border-color:var(--cyan); color:var(--cyan); background:rgba(0,229,255,0.08); }
+    .proj-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+    .p-card.span2 { grid-column:span 2; }
+    .p-mockup { height:110px; background:linear-gradient(135deg,rgba(0,229,255,0.08),rgba(180,79,255,0.04)); border:1px solid rgba(0,229,255,0.12); border-radius:4px; display:flex; align-items:center; justify-content:center; margin:12px 0; position:relative; overflow:hidden; }
+    .p-mockup::before { content:''; position:absolute; inset:0; background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,229,255,0.03) 3px,rgba(0,229,255,0.03) 4px); }
+    .p-mockup-text { font-family:var(--pixel); font-size:20px; letter-spacing:3px; color:var(--cyan); text-shadow:0 0 16px rgba(0,229,255,0.6); position:relative; z-index:1; }
+    .stats-row { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:48px; }
+    @media(max-width:900px){ .proj-grid{grid-template-columns:repeat(2,1fr);} .p-card.span2{grid-column:span 2;} }
+    @media(max-width:600px){ .proj-grid{grid-template-columns:1fr;} .p-card.span2{grid-column:span 1;} .stats-row{grid-template-columns:repeat(2,1fr);} }
+  </style>
+</head>
+<body>
+  <div class="stars"></div><div class="stars2"></div>
+  <div class="orb orb-a"></div><div class="orb orb-b"></div><div class="orb orb-c"></div>
+  <div class="page-overlay" id="page-overlay"></div>
+
+  <nav id="navbar">
+    <div class="nav-logo"><span class="logo-icon">▶</span> ARKHAN.EXE</div>
+    <ul class="nav-menu">
+      <li><a href="index.html"    class="nav-link">Home</a></li>
+      <li><a href="about2.html"    class="nav-link">About</a></li>
+      <li><a href="skills2.html"   class="nav-link">Skills</a></li>
+      <li><a href="projects2.html" class="nav-link active">Projects</a></li>
+      <li><a href="contact2.html"  class="nav-link">Contact</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </nav>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="index.html"    class="nav-link">Home</a>
+    <a href="about2.html"    class="nav-link">About</a>
+    <a href="skills2.html"   class="nav-link">Skills</a>
+    <a href="projects2.html" class="nav-link active">Projects</a>
+    <a href="contact2.html"  class="nav-link">Contact</a>
+  </div>
+
+  <div class="page-hero">
+    <div class="page-eyebrow">// STAGE 04</div>
+    <h1 class="page-title"><span class="t1">QUEST</span> <span class="t2">LOG</span> <span class="t3">ARCHIVE</span></h1>
+    <p class="page-sub">Semua proyek yang pernah saya kerjakan — setiap proyek adalah quest yang diselesaikan! 🏆</p>
+  </div>
+
+  <div class="page-wrap" style="padding-bottom:0;">
+    <div class="stats-row">
+      <div class="stat-box reveal delay-1"><div class="stat-num neon-cyan">2<span style="font-size:16px;">+</span></div><div class="stat-lbl">TOTAL PROYEK</div></div>
+      <div class="stat-box reveal delay-2"><div class="stat-num neon-green">1<span style="font-size:16px;">+</span></div><div class="stat-lbl">WEB DESIGN</div></div>
+      <div class="stat-box reveal delay-3"><div class="stat-num neon-yellow">1<span style="font-size:16px;">+</span></div><div class="stat-lbl">UI / UX</div></div>
+      <div class="stat-box reveal delay-4"><div class="stat-num neon-purple">100<span style="font-size:14px;">%</span></div><div class="stat-lbl">COMPLETED</div></div>
+    </div>
+
+    <div class="section-header reveal">
+      <div class="section-tag">// QUEST LOG</div>
+      <h2 class="section-title">ALL <span class="neon-cyan">PROJECTS</span></h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="filter-bar reveal">
+      <button class="filter-btn on" data-filter="all">★ SEMUA</button>
+      <button class="filter-btn" data-filter="web">WEB DESIGN</button>
+      <button class="filter-btn" data-filter="frontend">FRONTEND</button>
+      <button class="filter-btn" data-filter="ui">UI / UX</button>
+    </div>
+
+    <div class="proj-grid" style="margin-bottom:60px;">
+      <div class="p-card span2 reveal delay-1" data-cat="web frontend">
+        <div class="p-num">// QUEST 01 — FEATURED</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <div class="p-tag c">★ FEATURED — WEB DESIGN</div>
+          <span style="font-family:var(--pixel);font-size:7px;color:rgba(0,229,255,0.3);">2025</span>
+        </div>
+        <div class="p-title">PORTFOLIO WEBSITE V2</div>
+        <div class="p-mockup"><div class="p-mockup-text">ARKHAN.EXE</div></div>
+        <div class="p-desc">Redesign total website portofolio dengan tema dark luxury. Dilengkapi custom cursor interaktif, partikel canvas bereaksi terhadap mouse, scroll reveal, page transition smooth, dan skill bar animated — dibangun dari nol dengan HTML, CSS murni, dan JavaScript vanilla.</div>
+        <div class="p-pills"><span class="p-pill">HTML5</span><span class="p-pill">CSS3</span><span class="p-pill">JavaScript</span><span class="p-pill">Canvas API</span><span class="p-pill">Figma</span></div>
+        <div class="p-footer"><div class="p-status done">Completed</div><a href="#" class="p-link">Lihat Demo ▶</a></div>
+      </div>
+
+      <div class="p-card reveal delay-2" data-cat="frontend">
+        <div class="p-num">// QUEST 02</div>
+        <div class="p-tag g">FRONTEND</div>
+        <div class="p-title">LANDING PAGE UI</div>
+        <div class="p-desc">Landing page modern responsif dengan hero animasi, sticky navbar, dan komponen interaktif menggunakan Tailwind CSS.</div>
+        <div class="p-pills"><span class="p-pill">HTML</span><span class="p-pill">Tailwind</span><span class="p-pill">JS</span></div>
+        <div class="p-footer"><div class="p-status done">Completed</div><a href="#" class="p-link">Demo ▶</a></div>
+      </div>
+
+      <div class="p-card reveal delay-1" data-cat="ui">
+        <div class="p-num">// QUEST 03</div>
+        <div class="p-tag pu">UI / UX</div>
+        <div class="p-title">DASHBOARD ANALYTICS</div>
+        <div class="p-desc">Dashboard monitoring data dengan dark theme premium, statistik, grafik sederhana, dan card informasi yang bersih.</div>
+        <div class="p-pills"><span class="p-pill">HTML</span><span class="p-pill">CSS</span><span class="p-pill">Figma</span></div>
+        <div class="p-footer"><div class="p-status done">Completed</div><a href="#" class="p-link">Demo ▶</a></div>
+      </div>
+
+      <div class="p-card reveal delay-2" data-cat="web">
+        <div class="p-num">// QUEST 04</div>
+        <div class="p-tag y">WEB DESIGN</div>
+        <div class="p-title">COMPANY PROFILE</div>
+        <div class="p-desc">Website company profile untuk UKM lokal. Modern, responsif, lengkap dengan section About, Services, Gallery, dan Contact.</div>
+        <div class="p-pills"><span class="p-pill">HTML</span><span class="p-pill">CSS</span><span class="p-pill">Bootstrap</span><span class="p-pill">JS</span></div>
+        <div class="p-footer"><div class="p-status done">Completed</div><a href="#" class="p-link">Demo ▶</a></div>
+      </div>
+
+      <div class="p-card reveal delay-3" data-cat="frontend ui">
+        <div class="p-num">// QUEST 05</div>
+        <div class="p-tag pk">FRONTEND · UI</div>
+        <div class="p-title">TO-DO APP</div>
+        <div class="p-desc">Aplikasi to-do list interaktif dengan tambah, hapus, tandai selesai, filter, dan auto-save localStorage.</div>
+        <div class="p-pills"><span class="p-pill">HTML</span><span class="p-pill">CSS</span><span class="p-pill">JS</span><span class="p-pill">localStorage</span></div>
+        <div class="p-footer"><div class="p-status done">Completed</div><a href="#" class="p-link">Demo ▶</a></div>
+      </div>
+
+      <div class="p-card reveal delay-4" data-cat="web frontend ui">
+        <div class="p-num">// QUEST 06</div>
+        <div class="p-tag wip">⚙ IN PROGRESS</div>
+        <div class="p-title">E-COMMERCE UI KIT</div>
+        <div class="p-desc">UI kit toko online lengkap dengan halaman produk, keranjang belanja, dan checkout. Sedang dikembangkan aktif.</div>
+        <div class="p-pills"><span class="p-pill">HTML</span><span class="p-pill">Tailwind</span><span class="p-pill">JS</span></div>
+        <div class="p-footer"><div class="p-status wip">In Progress</div><span style="font-family:var(--pixel);font-size:6px;color:rgba(240,234,255,0.25);">coming soon...</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div style="position:relative;z-index:10;text-align:center;padding:0 40px 60px;" class="reveal">
+    <div style="font-family:var(--pixel);font-size:9px;color:var(--muted);letter-spacing:2px;margin-bottom:18px;">PUNYA PROYEK UNTUK SAYA?</div>
+    <a href="contact2.html" class="btn-game btn-green">[ MULAI QUEST BARU ]</a>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-logo">▶ ARKHAN.EXE</div>
+    <div class="footer-copy">© 2025 ARKHAN AL HAKIM LARABE</div>
+    <div class="footer-links"><a href="about2.html">About</a><a href="projects2.html">Projects</a><a href="contact2.html">Contact</a></div>
+  </footer>
+
+  <script src="porto2.js"></script>
+  <script>
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('on'));
+        btn.classList.add('on');
+        const f = btn.dataset.filter;
+        document.querySelectorAll('.p-card[data-cat]').forEach(card => {
+          const match = f === 'all' || card.dataset.cat.includes(f);
+          card.style.opacity = match ? '1' : '0.15';
+          card.style.transform = match ? '' : 'scale(0.97)';
+          card.style.pointerEvents = match ? 'auto' : 'none';
+        });
+      });
+    });
+  </script>
+</body>
+</html>

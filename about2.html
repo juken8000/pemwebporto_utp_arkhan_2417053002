@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — Arkhan Game Portfolio</title>
+  <link rel="stylesheet" href="porto2.css" />
+  <style>
+    .about-grid { display:grid; grid-template-columns:280px 1fr; gap:32px; align-items:start; margin-bottom:56px; }
+    .char-card { background:rgba(13,11,30,0.9); border:2px solid rgba(0,229,255,0.22); border-radius:6px; padding:24px; text-align:center; }
+    .char-card:hover { border-color:var(--cyan); box-shadow:0 0 24px rgba(0,229,255,0.15); }
+    .avatar-box { width:160px; height:160px; margin:0 auto 16px; background:rgba(0,229,255,0.05); border:2px solid rgba(0,229,255,0.25); border-radius:6px; display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden; }
+    .avatar-box::after { content:''; position:absolute; inset:0; background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,229,255,0.03) 3px,rgba(0,229,255,0.03) 4px); pointer-events:none; }
+    .avatar-lbl { font-family:var(--pixel); font-size:7px; color:rgba(0,229,255,0.35); letter-spacing:2px; margin-bottom:16px; }
+    .char-name { font-family:var(--pixel); font-size:11px; color:var(--white); letter-spacing:1px; line-height:1.6; margin-bottom:4px; }
+    .char-role { font-family:var(--pixel); font-size:8px; color:var(--cyan); letter-spacing:2px; margin-bottom:18px; text-shadow:0 0 8px var(--cyan); }
+    .char-row { display:flex; justify-content:space-between; padding:9px 0; border-bottom:1px solid rgba(0,229,255,0.08); font-size:13px; }
+    .char-row:last-child { border-bottom:none; }
+    .char-key { font-family:var(--pixel); font-size:7px; color:rgba(240,234,255,0.35); letter-spacing:1px; }
+    .char-val { font-weight:600; color:var(--white); }
+
+    .about-content { display:flex; flex-direction:column; gap:20px; }
+
+    /* Achievement badges */
+    .ach-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+
+    /* Timeline */
+    .tl { display:flex; flex-direction:column; gap:0; padding-left:28px; position:relative; }
+    .tl::before { content:''; position:absolute; left:6px; top:6px; bottom:0; width:1px; background:linear-gradient(180deg,var(--cyan),transparent); }
+    .tl-item { position:relative; padding:0 0 28px 20px; opacity:0; transform:translateX(-16px); transition:opacity 0.6s,transform 0.6s; }
+    .tl-item.show { opacity:1; transform:none; }
+    .tl-dot { position:absolute; left:-25px; top:4px; width:12px; height:12px; border-radius:50%; background:var(--cyan); border:2px solid var(--bg); box-shadow:0 0 8px var(--cyan); }
+    .tl-year { font-family:var(--pixel); font-size:8px; color:var(--cyan); margin-bottom:4px; letter-spacing:1px; }
+    .tl-title { font-family:var(--pixel); font-size:11px; color:var(--white); letter-spacing:0.5px; margin-bottom:4px; line-height:1.5; }
+    .tl-place { font-size:13px; color:var(--purple); margin-bottom:6px; font-weight:600; }
+    .tl-desc { font-size:14px; color:var(--muted); line-height:1.7; }
+
+    .two-col { display:grid; grid-template-columns:1fr 1fr; gap:32px; }
+
+    /* Fun facts */
+    .fact-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .fact-card { display:flex; align-items:flex-start; gap:12px; background:rgba(0,229,255,0.04); border:1px solid rgba(0,229,255,0.14); border-radius:6px; padding:16px; transition:all 0.25s; }
+    .fact-card:hover { border-color:var(--cyan); background:rgba(0,229,255,0.08); transform:translateY(-3px); }
+    .fact-icon { font-size:22px; flex-shrink:0; }
+    .fact-title { font-family:var(--pixel); font-size:8px; color:var(--white); letter-spacing:1px; margin-bottom:6px; line-height:1.5; }
+    .fact-desc { font-size:13px; color:var(--muted); line-height:1.6; }
+
+    @media(max-width:768px){
+      .about-grid{grid-template-columns:1fr;}
+      .two-col{grid-template-columns:1fr;}
+      .fact-grid{grid-template-columns:1fr;}
+      .ach-grid{grid-template-columns:1fr;}
+    }
+  </style>
+</head>
+<body>
+  <div class="stars"></div><div class="stars2"></div>
+  <div class="orb orb-a"></div><div class="orb orb-b"></div><div class="orb orb-c"></div>
+  <div class="page-overlay" id="page-overlay"></div>
+
+  <nav id="navbar">
+    <div class="nav-logo"><span class="logo-icon">▶</span> ARKHAN.EXE</div>
+    <ul class="nav-menu">
+      <li><a href="index.html"    class="nav-link">Home</a></li>
+      <li><a href="about2.html"    class="nav-link active">About</a></li>
+      <li><a href="skills2.html"   class="nav-link">Skills</a></li>
+      <li><a href="projects2.html" class="nav-link">Projects</a></li>
+      <li><a href="contact2.html"  class="nav-link">Contact</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </nav>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="index.html"    class="nav-link">Home</a>
+    <a href="about2.html"    class="nav-link active">About</a>
+    <a href="skills2.html"   class="nav-link">Skills</a>
+    <a href="projects2.html" class="nav-link">Projects</a>
+    <a href="contact2.html"  class="nav-link">Contact</a>
+  </div>
+
+  <!-- PAGE HEADER -->
+  <div class="page-hero">
+    <div class="page-eyebrow">// STAGE 02</div>
+    <h1 class="page-title"><span class="t1">WHO</span> <span class="t2">AM</span> <span class="t3">I?</span></h1>
+    <p class="page-sub">Kenalan yuk! Ini semua tentang saya — karakter, cerita, dan perjalanan coding-ku. 🎮</p>
+  </div>
+
+  <!-- ══ BIO ══ -->
+  <div class="page-wrap" style="padding-bottom:0;">
+    <div class="about-grid">
+
+      <!-- Character Card -->
+      <div class="char-card reveal">
+        <div class="avatar-box">
+  <img src="PROFILE.jpeg" alt="Foto Arkhan"
+       style="width:100%; height:100%; object-fit:cover; object-position:top;" />
+</div>
+<div class="avatar-lbl">ARKHAN AL HAKIM</div>
+        <div class="char-name">ARKHAN<br/>AL HAKIM LARABE</div>
+        <div class="char-role">FULL-STACK DEV</div>
+        <div class="char-row"><span class="char-key">CLASS</span><span class="char-val neon-cyan">Web Dev</span></div>
+        <div class="char-row"><span class="char-key">GUILD</span><span class="char-val">UNILA</span></div>
+        <div class="char-row"><span class="char-key">MAJOR</span><span class="char-val">Ilmu Komputer</span></div>
+        <div class="char-row"><span class="char-key">REGION</span><span class="char-val">Lampung, ID</span></div>
+        <div class="char-row"><span class="char-key">LEVEL</span><span class="char-val neon-green">1</span></div>
+        <div class="char-row"><span class="char-key">STATUS</span><span class="char-val neon-green"><span class="blink">●</span> ACTIVE</span></div>
+      </div>
+
+      <!-- Text & Achievements -->
+      <div class="about-content">
+        <div class="game-window reveal delay-1">
+          <div class="win-bar">
+            <span class="wdot r"></span><span class="wdot y"></span><span class="wdot g"></span>
+            <span class="wfname">about_me.txt</span>
+          </div>
+          <div class="win-body">
+            <p>Hai! Saya <span class="hl">Arkhan Al Hakim Larabe</span>, mahasiswa <span class="hl">Ilmu Komputer di Universitas Lampung</span> yang passionate di dunia web development.</p>
+            <br/>
+            <p>Bagi saya, coding itu seperti bermain game — setiap <span class="hly">bug</span> adalah <span class="hly">boss</span> yang harus dikalahkan, dan setiap fitur baru adalah <span class="hlg">level up</span> yang memuaskan! 🎮</p>
+            <br/>
+            <p>Saya percaya desain yang bagus dan kode yang bersih adalah kombinasi sempurna untuk menciptakan web yang berkesan dan bermanfaat.</p>
+          </div>
+        </div>
+
+        <div class="reveal delay-2">
+          <div style="font-family:var(--pixel);font-size:9px;color:var(--yellow);letter-spacing:2px;margin-bottom:12px;text-shadow:0 0 8px var(--yellow);">🏆 ACHIEVEMENTS UNLOCKED</div>
+          <div class="ach-grid">
+            <div class="ach-badge">⚡ Fast Learner</div>
+            <div class="ach-badge">🎨 UI Crafter</div>
+            <div class="ach-badge">🌙 Night Coder</div>
+            <div class="ach-badge">🐛 Bug Hunter</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TIMELINE -->
+    <div class="section-header reveal">
+      <div class="section-tag">// HISTORY LOG</div>
+      <h2 class="section-title"><span class="neon-purple">EDUCATION</span> & <span class="neon-cyan">EXPERIENCE</span></h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="two-col" style="margin-bottom:60px;">
+      <div>
+        <div style="font-family:var(--pixel);font-size:9px;color:var(--cyan);letter-spacing:2px;margin-bottom:20px;">📚 PENDIDIKAN</div>
+        <div class="tl">
+          <div class="tl-item reveal delay-1">
+            <div class="tl-dot"></div>
+            <div class="tl-year">2024 — SEKARANG</div>
+            <div class="tl-title">S1 ILMU KOMPUTER</div>
+            <div class="tl-place">Universitas Lampung</div>
+            <div class="tl-desc">Mendalami pemrograman, algoritma, basis data, dan web development modern.</div>
+          </div>
+          <div class="tl-item reveal delay-2">
+            <div class="tl-dot"></div>
+            <div class="tl-year">2021 — 2024</div>
+            <div class="tl-title">SMA / SETARA</div>
+            <div class="tl-place">Lampung</div>
+            <div class="tl-desc">Mulai tertarik dunia teknologi dan belajar coding dasar secara otodidak.</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-family:var(--pixel);font-size:9px;color:var(--green);letter-spacing:2px;margin-bottom:20px;">⚔️ PENGALAMAN</div>
+        <div class="tl">
+          <div class="tl-item reveal delay-1">
+            <div class="tl-dot" style="background:var(--green);box-shadow:0 0 8px var(--green);"></div>
+            <div class="tl-year" style="color:var(--green);">2024 — SEKARANG</div>
+            <div class="tl-title">WEB DEVELOPER</div>
+            <div class="tl-place" style="color:var(--green);">Freelance / Kampus</div>
+            <div class="tl-desc">Membangun website dan landing page untuk kebutuhan akademik dan personal.</div>
+          </div>
+          <div class="tl-item reveal delay-2">
+            <div class="tl-dot" style="background:var(--green);box-shadow:0 0 8px var(--green);"></div>
+            <div class="tl-year" style="color:var(--green);">2024</div>
+            <div class="tl-title">UI/UX DESIGNER</div>
+            <div class="tl-place" style="color:var(--green);">Proyek Tim Kampus</div>
+            <div class="tl-desc">Merancang antarmuka aplikasi dalam proyek kelompok perkuliahan.</div>
+          </div>
+          <div class="tl-item reveal delay-3">
+            <div class="tl-dot" style="background:var(--green);box-shadow:0 0 8px var(--green);"></div>
+            <div class="tl-year" style="color:var(--green);">2025</div>
+            <div class="tl-title">SELF-TAUGHT CODER</div>
+            <div class="tl-place" style="color:var(--green);">Otodidak</div>
+            <div class="tl-desc">Belajar HTML, CSS, JS dari tutorial online dan dokumentasi resmi.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FUN FACTS -->
+    <div class="section-header reveal">
+      <div class="section-tag">// EXTRA INFO</div>
+      <h2 class="section-title"><span class="neon-yellow">FUN</span> FACTS</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="fact-grid" style="margin-bottom:60px;">
+      <div class="fact-card reveal delay-1"><div class="fact-icon">☕</div><div><div class="fact-title">KOPI = BAHAN BAKAR</div><div class="fact-desc">Tidak ada sesi coding serius tanpa secangkir kopi panas di samping.</div></div></div>
+      <div class="fact-card reveal delay-2"><div class="fact-icon">🎵</div><div><div class="fact-title">MUSIK + CODING</div><div class="fact-desc">Lebih produktif kalau coding sambil dengerin lo-fi atau musik instrumental.</div></div></div>
+      <div class="fact-card reveal delay-3"><div class="fact-icon">🌙</div><div><div class="fact-title">NIGHT OWL MODE</div><div class="fact-desc">Ide-ide terbaik dan konsentrasi paling tajam selalu datang di malam hari.</div></div></div>
+      <div class="fact-card reveal delay-4"><div class="fact-icon">🔥</div><div><div class="fact-title">DARK MODE FOREVER</div><div class="fact-desc">Light mode? Tidak pernah. Dark mode adalah pilihan abadi untuk mata yang sehat.</div></div></div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div style="position:relative;z-index:10;text-align:center;padding:0 40px 60px;" class="reveal">
+    <div style="font-family:var(--pixel);font-size:10px;color:var(--muted);letter-spacing:2px;margin-bottom:20px;">INGIN TAHU LEBIH?</div>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+      <a href="skills2.html"   class="btn-game btn-cyan">[ LIHAT SKILLS ]</a>
+      <a href="projects2.html" class="btn-game btn-purple">[ LIHAT PROYEK ]</a>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-logo">▶ ARKHAN.EXE</div>
+    <div class="footer-copy">© 2025 ARKHAN AL HAKIM LARABE</div>
+    <div class="footer-links"><a href="about2.html">About</a><a href="projects2.html">Projects</a><a href="contact2.html">Contact</a></div>
+  </footer>
+
+  <script src="porto2.js"></script>
+</body>
+</html>

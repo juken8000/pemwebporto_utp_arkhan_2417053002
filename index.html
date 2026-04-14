@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arkhan — Game Portfolio</title>
+  <link rel="stylesheet" href="porto2.css" />
+  <style>
+    /* ── HERO SECTION ── */
+    .hero {
+      position: relative; z-index: 10;
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      text-align: center;
+      padding: 100px 40px 60px;
+      max-width: 900px; margin: 0 auto;
+    }
+
+    /* Badge "PLAYER ONE" */
+    .player-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--pixel); font-size: 9px; letter-spacing: 2px;
+      color: var(--green); background: rgba(0,255,136,0.08);
+      border: 1px solid rgba(0,255,136,0.3);
+      padding: 8px 18px; margin-bottom: 28px;
+      box-shadow: 0 0 14px rgba(0,255,136,0.15);
+    }
+
+    /* Nama besar */
+    .hero-name {
+      font-family: var(--pixel);
+      line-height: 1.4; margin-bottom: 20px;
+    }
+    .name-hi {
+      display: block; font-size: clamp(10px, 2vw, 14px);
+      color: var(--muted); letter-spacing: 3px; margin-bottom: 10px;
+    }
+    .name-main {
+      display: block; font-size: clamp(36px, 7vw, 72px);
+      color: var(--cyan); letter-spacing: 4px;
+      text-shadow: 0 0 20px rgba(0,229,255,0.6), 0 0 40px rgba(0,229,255,0.3);
+      animation: float 4s ease-in-out infinite;
+    }
+    .name-last {
+      display: block; font-size: clamp(12px, 2.5vw, 20px);
+      color: var(--purple); letter-spacing: 3px;
+      text-shadow: 0 0 14px rgba(180,79,255,0.5);
+      animation: glitch 6s linear infinite;
+    }
+    @keyframes float    { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-8px);} }
+    @keyframes glitch   {
+      0%,90%,100%{transform:none;}
+      92%{transform:translate(-3px,0); text-shadow:-2px 0 var(--pink),2px 0 var(--cyan);}
+      94%{transform:translate(3px,0);  text-shadow:2px 0 var(--pink);}
+      96%{transform:translate(-1px,0);}
+    }
+
+    /* Role typed */
+    .hero-role {
+      font-family: var(--pixel); font-size: clamp(10px,1.8vw,14px);
+      color: var(--yellow); letter-spacing: 2px;
+      margin-bottom: 20px; min-height: 28px;
+      text-shadow: 0 0 10px rgba(255,230,0,0.5);
+    }
+    .role-prefix { color: var(--green); }
+    .cursor-blink { animation: blink 0.8s step-end infinite; }
+
+    /* Deskripsi */
+    .hero-desc {
+      font-size: 16px; color: var(--muted);
+      line-height: 1.85; margin-bottom: 32px;
+      max-width: 520px;
+    }
+
+    /* Tombol */
+    .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; margin-bottom: 48px; }
+
+    /* HUD bawah */
+    .hero-hud { width: 100%; max-width: 620px; margin-bottom: 40px; }
+
+    /* Scroll down */
+    .scroll-hint {
+      font-family: var(--pixel); font-size: 8px;
+      letter-spacing: 2px; color: rgba(0,229,255,0.35);
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+    }
+    .arrow-anim { animation: arrowBounce 1.5s ease-in-out infinite; font-size: 14px; color: var(--cyan); }
+    @keyframes arrowBounce { 0%,100%{transform:translateY(0);} 50%{transform:translateY(6px);} }
+
+    /* ── PROMO STRIP ── */
+    .promo-strip {
+      display: flex; gap: 0; overflow: hidden;
+      border-top: 1px solid rgba(0,229,255,0.1);
+      border-bottom: 1px solid rgba(0,229,255,0.1);
+      background: rgba(0,229,255,0.03);
+      padding: 10px 0; position: relative; z-index: 10;
+    }
+    .promo-track {
+      display: flex; gap: 0; animation: promo 20s linear infinite; width: max-content;
+    }
+    .promo-item {
+      display: flex; align-items: center; gap: 12px;
+      padding: 0 28px; font-family: var(--pixel); font-size: 8px;
+      letter-spacing: 2px; color: var(--muted); white-space: nowrap;
+    }
+    .promo-item::before { content: '★'; color: var(--yellow); text-shadow: 0 0 6px var(--yellow); flex-shrink: 0; }
+    @keyframes promo { from{transform:translateX(0);} to{transform:translateX(-50%);} }
+
+    /* ── PREVIEW SECTION ── */
+    .preview-section { position: relative; z-index: 10; padding: 70px 40px; max-width: 1100px; margin: 0 auto; }
+
+    /* Stats grid */
+    .stats-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; margin-bottom: 56px; }
+
+    /* Preview cards */
+    .preview-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    /* CTA band */
+    .cta-band {
+      position: relative; z-index: 10;
+      background: linear-gradient(135deg, rgba(0,229,255,0.08), rgba(180,79,255,0.06));
+      border: 1px solid rgba(0,229,255,0.2); border-radius: 6px;
+      padding: 36px 40px; margin: 0 40px 56px;
+      max-width: 1020px; margin-left: auto; margin-right: auto;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 20px;
+      position: relative; overflow: hidden;
+    }
+    .cta-band::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--cyan), var(--purple), transparent);
+    }
+    .cta-band-title {
+      font-family: var(--pixel); font-size: clamp(12px,2vw,18px);
+      color: var(--white); letter-spacing: 1px; margin-bottom: 6px;
+    }
+    .cta-band-sub { font-size: 15px; color: var(--muted); }
+  </style>
+</head>
+<body>
+
+  <!-- Background -->
+  <div class="stars"></div><div class="stars2"></div>
+  <div class="orb orb-a"></div><div class="orb orb-b"></div><div class="orb orb-c"></div>
+  <div class="page-overlay" id="page-overlay"></div>
+
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <div class="nav-logo"><span class="logo-icon">▶</span> ARKHAN.EXE</div>
+    <ul class="nav-menu">
+      <li><a href="index.html"    class="nav-link active">Home</a></li>
+      <li><a href="about2.html"    class="nav-link">About</a></li>
+      <li><a href="skills2.html"   class="nav-link">Skills</a></li>
+      <li><a href="projects2.html" class="nav-link">Projects</a></li>
+      <li><a href="contact2.html"  class="nav-link">Contact</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </nav>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="index.html"    class="nav-link active">Home</a>
+    <a href="about2.html"    class="nav-link">About</a>
+    <a href="skills2.html"   class="nav-link">Skills</a>
+    <a href="projects2.html" class="nav-link">Projects</a>
+    <a href="contact2.html"  class="nav-link">Contact</a>
+  </div>
+
+  <!-- ══════════ HERO ══════════ -->
+  <section class="hero">
+    <div class="player-badge"><span class="blink">▶</span> PLAYER ONE — READY</div>
+
+    <h1 class="hero-name">
+      <span class="name-hi">Halo, Saya</span>
+      <span class="name-main">ARKHAN</span>
+      <span class="name-last">AL HAKIM LARABE</span>
+    </h1>
+
+    <div class="hero-role">
+      <span class="role-prefix">&gt;&gt; </span>
+      <span id="typed-text"></span><span class="cursor-blink">|</span>
+    </div>
+
+    <p class="hero-desc">
+      Mahasiswa Ilmu Komputer · Universitas Lampung 🏛️<br/>
+      Suka membangun website keren dari baris kode pertama. 🚀
+    </p>
+
+    <div class="hero-btns">
+      <a href="projects2.html" class="btn-game btn-cyan">[ LIHAT PROYEK ]</a>
+      <a href="contact2.html"  class="btn-game btn-purple">[ HUBUNGI SAYA ]</a>
+    </div>
+
+    <!-- HUD -->
+    <div class="hero-hud">
+      <div class="hud-bar">
+        <div class="hud-item"><div class="hud-label">LEVEL</div><div class="hud-val neon-green">1</div></div>
+        <div class="hud-sep"></div>
+        <div class="hud-item"><div class="hud-label">EXP</div><div class="hud-val neon-yellow">2+ YRS</div></div>
+        <div class="hud-sep"></div>
+        <div class="hud-item"><div class="hud-label">PROJECTS</div><div class="hud-val neon-cyan">1+</div></div>
+        <div class="hud-sep"></div>
+        <div class="hud-item"><div class="hud-label">STATUS</div><div class="hud-val neon-green"><span class="blink">●</span> ONLINE</div></div>
+      </div>
+    </div>
+
+    <div class="scroll-hint"><span>SCROLL DOWN</span><div class="arrow-anim">▼</div></div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="promo-strip">
+    <div class="promo-track">
+      <div class="promo-item">HTML5</div><div class="promo-item">CSS3</div><div class="promo-item">JavaScript</div>
+      <div class="promo-item">Tailwind CSS</div><div class="promo-item">UI / UX Design</div>
+      <div class="promo-item">Figma</div><div class="promo-item">Git & GitHub</div><div class="promo-item">Responsive Web</div>
+      <div class="promo-item">HTML5</div><div class="promo-item">CSS3</div><div class="promo-item">JavaScript</div>
+      <div class="promo-item">Tailwind CSS</div><div class="promo-item">UI / UX Design</div>
+      <div class="promo-item">Figma</div><div class="promo-item">Git & GitHub</div><div class="promo-item">Responsive Web</div>
+    </div>
+  </div>
+
+  <!-- ══════════ STATS ══════════ -->
+  <div class="preview-section">
+    <div class="stats-grid">
+      <div class="stat-box reveal delay-1">
+        <div class="stat-num neon-cyan" data-count="1" data-suffix="+">1+</div>
+        <div class="stat-lbl">Proyek Selesai</div>
+      </div>
+      <div class="stat-box reveal delay-2">
+        <div class="stat-num neon-green" data-count="2" data-suffix="+">2+</div>
+        <div class="stat-lbl">Tahun Coding</div>
+      </div>
+      <div class="stat-box reveal delay-3">
+        <div class="stat-num neon-yellow" data-count="1" data-suffix="+">1+</div>
+        <div class="stat-lbl">Teknologi</div>
+      </div>
+      <div class="stat-box reveal delay-4">
+        <div class="stat-num neon-purple" data-count="100" data-suffix="%">100%</div>
+        <div class="stat-lbl">Dedikasi</div>
+      </div>
+    </div>
+
+    <!-- PREVIEW CARDS -->
+    <div style="margin-bottom:14px;" class="reveal">
+      <div style="font-family:var(--pixel);font-size:9px;color:var(--green);letter-spacing:2px;margin-bottom:14px;text-shadow:0 0 8px var(--green);">// FEATURED PROJECTS</div>
+    </div>
+
+    <div class="preview-grid">
+      <!-- Card preview 1 -->
+      <div class="p-card reveal delay-1">
+        <div class="p-num">// PROJECT 01</div>
+        <div class="p-tag c">Web Design</div>
+        <div class="p-title">Portfolio Website v2</div>
+        <div class="p-desc">Website portofolio dark luxury dengan animasi smooth dan custom cursor interaktif.</div>
+        <div class="p-pills">
+          <span class="p-pill">HTML</span><span class="p-pill">CSS</span><span class="p-pill">JavaScript</span>
+        </div>
+        <div class="p-footer">
+          <div class="p-status done">Completed</div>
+          <a href="projects2.html" class="p-link">Detail ▶</a>
+        </div>
+      </div>
+
+      <!-- Card preview 2 -->
+      <div class="p-card reveal delay-2">
+        <div class="p-num">// PROJECT 02</div>
+        <div class="p-tag g">Frontend</div>
+        <div class="p-title">Landing Page UI</div>
+        <div class="p-desc">Landing page modern responsif dengan hero animasi dan komponen interaktif.</div>
+        <div class="p-pills">
+          <span class="p-pill">HTML</span><span class="p-pill">Tailwind</span><span class="p-pill">JS</span>
+        </div>
+        <div class="p-footer">
+          <div class="p-status done">Completed</div>
+          <a href="projects2.html" class="p-link">Detail ▶</a>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:24px;" class="reveal">
+      <a href="projects2.html" class="btn-game btn-cyan">[ LIHAT SEMUA PROYEK ]</a>
+    </div>
+  </div>
+
+  <!-- ══════════ CTA BAND ══════════ -->
+  <div class="cta-band reveal">
+    <div>
+      <div class="cta-band-title">🎮 READY TO COLLABORATE?</div>
+      <div class="cta-band-sub">Saya terbuka untuk proyek baru, freelance, dan kolaborasi seru!</div>
+    </div>
+    <a href="contact2.html" class="btn-game btn-green">[ START GAME ]</a>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-logo">▶ ARKHAN.EXE</div>
+    <div class="footer-copy">© 2025 ARKHAN AL HAKIM LARABE</div>
+    <div class="footer-links">
+      <a href="about2.html">About</a>
+      <a href="projects2.html">Projects</a>
+      <a href="contact2.html">Contact</a>
+    </div>
+  </footer>
+
+  <script src="porto2.js"></script>
+</body>
+</html>

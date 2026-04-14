@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Skills — Arkhan Game Portfolio</title>
+  <link rel="stylesheet" href="porto2.css"/>
+  <style>
+    .skills-layout { display:grid; grid-template-columns:1fr 1fr; gap:32px; margin-bottom:56px; }
+    .skill-category { font-family:var(--pixel); font-size:9px; letter-spacing:2px; margin-bottom:22px; padding-bottom:10px; border-bottom:1px solid rgba(0,229,255,0.12); }
+
+    /* Tool cards grid */
+    .tools-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:56px; }
+    .tool-card { background:rgba(13,11,30,0.9); border:2px solid rgba(0,229,255,0.15); border-radius:6px; padding:18px 12px; text-align:center; transition:all 0.3s; }
+    .tool-card:hover { border-color:var(--cyan); transform:translateY(-5px); box-shadow:0 0 20px rgba(0,229,255,0.15); }
+    .tool-card:hover { animation:rgbBorder 2s linear infinite; }
+    .tool-emoji { font-size:28px; margin-bottom:10px; display:block; }
+    .tool-name  { font-family:var(--pixel); font-size:7px; color:var(--white); letter-spacing:1px; margin-bottom:6px; line-height:1.5; }
+    .tool-badge { display:inline-block; font-family:var(--pixel); font-size:6px; letter-spacing:1px; padding:3px 8px; border:1px solid; }
+    .tb-master  { color:var(--yellow); border-color:rgba(255,230,0,0.4); }
+    .tb-expert  { color:var(--green);  border-color:rgba(0,255,136,0.4); }
+    .tb-adept   { color:var(--cyan);   border-color:rgba(0,229,255,0.4); }
+
+    /* Level legend */
+    .legend { display:flex; gap:20px; flex-wrap:wrap; margin-top:16px; }
+    .legend-item { display:flex; align-items:center; gap:8px; font-family:var(--pixel); font-size:7px; letter-spacing:1px; color:var(--muted); }
+    .legend-dot  { width:8px; height:8px; border-radius:50%; }
+
+    /* Fun facts mini grid */
+    .fact-mini { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:56px; }
+    .fact-mini-card { background:rgba(13,11,30,0.9); border:1px solid rgba(0,229,255,0.14); border-radius:6px; padding:20px 16px; text-align:center; transition:all 0.25s; }
+    .fact-mini-card:hover { border-color:var(--purple); transform:translateY(-4px); background:rgba(180,79,255,0.05); }
+    .fact-mini-icon  { font-size:30px; margin-bottom:10px; }
+    .fact-mini-title { font-family:var(--pixel); font-size:7px; color:var(--white); letter-spacing:1px; margin-bottom:6px; line-height:1.5; }
+    .fact-mini-desc  { font-size:13px; color:var(--muted); line-height:1.6; }
+
+    @media(max-width:768px){
+      .skills-layout{grid-template-columns:1fr;}
+      .tools-grid{grid-template-columns:repeat(2,1fr);}
+      .fact-mini{grid-template-columns:1fr 1fr;}
+    }
+    @media(max-width:480px){
+      .tools-grid{grid-template-columns:repeat(2,1fr);}
+      .fact-mini{grid-template-columns:1fr;}
+    }
+  </style>
+</head>
+<body>
+  <div class="stars"></div><div class="stars2"></div>
+  <div class="orb orb-a"></div><div class="orb orb-b"></div><div class="orb orb-c"></div>
+  <div class="page-overlay" id="page-overlay"></div>
+
+  <nav id="navbar">
+    <div class="nav-logo"><span class="logo-icon">▶</span> ARKHAN.EXE</div>
+    <ul class="nav-menu">
+      <li><a href="index.html"    class="nav-link">Home</a></li>
+      <li><a href="about2.html"    class="nav-link">About</a></li>
+      <li><a href="skills2.html"   class="nav-link active">Skills</a></li>
+      <li><a href="projects2.html" class="nav-link">Projects</a></li>
+      <li><a href="contact2.html"  class="nav-link">Contact</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </nav>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="index.html"    class="nav-link">Home</a>
+    <a href="about2.html"    class="nav-link">About</a>
+    <a href="skills2.html"   class="nav-link active">Skills</a>
+    <a href="projects2.html" class="nav-link">Projects</a>
+    <a href="contact2.html"  class="nav-link">Contact</a>
+  </div>
+
+  <!-- PAGE HEADER -->
+  <div class="page-hero">
+    <div class="page-eyebrow">// STAGE 03</div>
+    <h1 class="page-title"><span class="t1">SKILL</span> <span class="t2">TREE</span> <span class="t3">UNLOCKED</span></h1>
+    <p class="page-sub">Semua kemampuan dan teknologi yang sudah saya kuasai — terus di-upgrade setiap hari! ⚔️</p>
+  </div>
+
+  <div class="page-wrap" style="padding-bottom:0;">
+
+    <!-- SKILL BARS -->
+    <div class="section-header reveal">
+      <div class="section-tag">// ABILITY STATS</div>
+      <h2 class="section-title">MY <span class="neon-cyan">SKILLS</span></h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="skills-layout">
+      <!-- Kolom kiri: Frontend -->
+      <div class="reveal delay-1">
+        <div class="skill-category neon-cyan">⚔️ FRONTEND WEAPONS</div>
+
+        <div class="skill-item">
+          <div class="skill-info"><span class="skill-name">HTML5</span><span class="skill-pct neon-cyan">30%</span></div>
+          <div class="skill-track"><div class="skill-fill" data-w="30" style="background:linear-gradient(90deg,#22d3ee,#06b6d4);"></div></div>
+          <div class="skill-rank">MASTER</div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-info"><span class="skill-name">CSS3</span><span class="skill-pct neon-purple">45%</span></div>
+          <div class="skill-track"><div class="skill-fill" data-w="45" style="background:linear-gradient(90deg,#b44fff,#7c3aed);"></div></div>
+          <div class="skill-rank">MASTER</div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-info"><span class="skill-name">JavaScript</span><span class="skill-pct neon-yellow">35%</span></div>
+          <div class="skill-track"><div class="skill-fill" data-w="35" style="background:linear-gradient(90deg,#ffe600,#f59e0b);"></div></div>
+          <div class="skill-rank">EXPERT</div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-info"><span class="skill-name">Tailwind CSS</span><span class="skill-pct neon-cyan">20%</span></div>
+          <div class="skill-track"><div class="skill-fill" data-w="20" style="background:linear-gradient(90deg,#22d3ee,#0891b2);"></div></div>
+          <div class="skill-rank">EXPERT</div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-info"><span class="skill-name">Bootstrap</span><span class="skill-pct neon-purple">10%</span></div>
+          <div class="skill-track"><div class="skill-fill" data-w="10" style="background:linear-gradient(90deg,#b44fff,#7c3aed);"></div></div>
+          <div class="skill-rank">EXPERT</div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-info"><span class="skill-name">Responsive Design</span><span class="skill-pct neon-green">50%</span></div>
+          <div class="skill-track"><div class="skill-fill" data-w="50" style="background:linear-gradient(90deg,#00ff88,#059669);"></div></div>
+          <div class="skill-rank">MASTER</div>
+        </div>
+      </div>
+
+      <!-- Kolom kanan: Design & Tools -->
+      <div class="reveal delay-2">
+        <div class="skill-category neon-purple">🎨 DESIGN & TOOLS</div>
+
+        <div class="skill-item">
+          <div class="skill-info"><span class="skill-name">UI / UX Design</span><span class="skill-pct neon-pink">60%</span></div>
+          <div class="skill-track"><div class="skill-fill" data-w="60" style="background:linear-gradient(90deg,#ff4fa3,#be185d);"></div></div>
+          <div class="skill-rank">ADEPT</div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-info"><span class="skill-name">Figma</span><span class="skill-pct neon-pink">68%</span></div>
+          <div class="skill-track"><div class="skill-fill" data-w="68" style="background:linear-gradient(90deg,#ff4fa3,#be185d);"></div></div>
+          <div class="skill-rank">ADEPT</div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-info"><span class="skill-name">Git & GitHub</span><span class="skill-pct neon-yellow">70%</span></div>
+          <div class="skill-track"><div class="skill-fill" data-w="70" style="background:linear-gradient(90deg,#ffe600,#f59e0b);"></div></div>
+          <div class="skill-rank">ADEPT</div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-info"><span class="skill-name">VS Code</span><span class="skill-pct neon-green">75%</span></div>
+          <div class="skill-track"><div class="skill-fill" data-w="75" style="background:linear-gradient(90deg,#00ff88,#059669);"></div></div>
+          <div class="skill-rank">MASTER</div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-info"><span class="skill-name">Problem Solving</span><span class="skill-pct neon-cyan">40%</span></div>
+          <div class="skill-track"><div class="skill-fill" data-w="40" style="background:linear-gradient(90deg,#22d3ee,#0891b2);"></div></div>
+          <div class="skill-rank">EXPERT</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LEVEL LEGEND -->
+    <div class="legend reveal" style="margin-bottom:56px;">
+      <div class="legend-item"><div class="legend-dot" style="background:var(--yellow);box-shadow:0 0 6px var(--yellow);"></div> junior — pemula</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--green);box-shadow:0 0 6px var(--green);"></div> beginner — pemula</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--cyan);box-shadow:0 0 6px var(--cyan);"></div> ADEPT — Cukup Mahir</div>
+    </div>
+
+    <!-- TOOLS GRID -->
+    <div class="section-header reveal">
+      <div class="section-tag">// EQUIPMENT</div>
+      <h2 class="section-title">TECH <span class="neon-green">STACK</span></h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="tools-grid">
+      <div class="tool-card reveal delay-1"><span class="tool-emoji">🌐</span><div class="tool-name">HTML5</div><div class="tool-badge tb-master">junior</div></div>
+      <div class="tool-card reveal delay-2"><span class="tool-emoji">🎨</span><div class="tool-name">CSS3</div><div class="tool-badge tb-master">junior</div></div>
+      <div class="tool-card reveal delay-3"><span class="tool-emoji">⚡</span><div class="tool-name">JavaScript</div><div class="tool-badge tb-expert">beginner</div></div>
+      <div class="tool-card reveal delay-4"><span class="tool-emoji">💨</span><div class="tool-name">Tailwind</div><div class="tool-badge tb-expert">beginner</div></div>
+      <div class="tool-card reveal delay-1"><span class="tool-emoji">🅱️</span><div class="tool-name">Bootstrap</div><div class="tool-badge tb-expert">beginner</div></div>
+      <div class="tool-card reveal delay-2"><span class="tool-emoji">🖌️</span><div class="tool-name">Figma</div><div class="tool-badge tb-adept">ADEPT</div></div>
+      <div class="tool-card reveal delay-3"><span class="tool-emoji">🐙</span><div class="tool-name">GitHub</div><div class="tool-badge tb-adept">ADEPT</div></div>
+      <div class="tool-card reveal delay-4"><span class="tool-emoji">💻</span><div class="tool-name">VS Code</div><div class="tool-badge tb-master">junior</div></div>
+    </div>
+
+    <!-- FUN FACTS -->
+    <div class="section-header reveal">
+      <div class="section-tag">// BONUS STAGE</div>
+      <h2 class="section-title"><span class="neon-yellow">FUN</span> FACTS</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="fact-mini">
+      <div class="fact-mini-card reveal delay-1"><div class="fact-mini-icon">☕</div><div class="fact-mini-title">KOPI = BAHAN BAKAR</div><div class="fact-mini-desc">Tidak ada sesi coding tanpa kopi panas.</div></div>
+      <div class="fact-mini-card reveal delay-2"><div class="fact-mini-icon">🎵</div><div class="fact-mini-title">MUSIK + CODING</div><div class="fact-mini-desc">spotify + coding makin fokus.</div></div>
+      <div class="fact-mini-card reveal delay-3"><div class="fact-mini-icon">🌙</div><div class="fact-mini-title">NIGHT OWL</div><div class="fact-mini-desc">Ide terbaik datang di tengah malam.</div></div>
+      <div class="fact-mini-card reveal delay-4"><div class="fact-mini-icon">🐛</div><div class="fact-mini-title">BUG HUNTER</div><div class="fact-mini-desc">Puas banget saat berhasil fix bug susah.</div></div>
+      <div class="fact-mini-card reveal delay-1"><div class="fact-mini-icon">🔥</div><div class="fact-mini-title">DARK MODE ONLY</div><div class="fact-mini-desc">Light mode? Tidak akan pernah.</div></div>
+      <div class="fact-mini-card reveal delay-2"><div class="fact-mini-icon">🚀</div><div class="fact-mini-title">FAST LEARNER</div><div class="fact-mini-desc">Senang belajar teknologi baru setiap hari.</div></div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div style="position:relative;z-index:10;text-align:center;padding:0 40px 60px;" class="reveal">
+    <a href="projects2.html" class="btn-game btn-cyan">[ LIHAT PROYEK SAYA ]</a>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-logo">▶ ARKHAN.EXE</div>
+    <div class="footer-copy">© 2025 ARKHAN AL HAKIM LARABE</div>
+    <div class="footer-links"><a href="about2.html">About</a><a href="projects2.html">Projects</a><a href="contact2.html">Contact</a></div>
+  </footer>
+
+  <script src="porto2.js"></script>
+</body>
+</html>

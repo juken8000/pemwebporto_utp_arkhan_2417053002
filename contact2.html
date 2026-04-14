@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact — Arkhan Game Portfolio</title>
+  <link rel="stylesheet" href="porto2.css"/>
+  <style>
+    .contact-layout { display:grid; grid-template-columns:1fr 360px; gap:32px; align-items:start; margin-bottom:56px; }
+
+    /* Info box kiri */
+    .info-cards { display:flex; flex-direction:column; gap:14px; }
+    .info-card { background:rgba(13,11,30,0.9); border:1px solid rgba(0,229,255,0.18); border-radius:6px; padding:20px; }
+    .info-card-title { font-family:var(--pixel); font-size:8px; color:var(--cyan); letter-spacing:2px; margin-bottom:10px; }
+    .info-card-val { font-size:15px; font-weight:600; color:var(--white); }
+    .info-card-sub { font-size:13px; color:var(--muted); margin-top:3px; }
+
+    .avail-badge { display:flex; align-items:center; gap:8px; font-family:var(--pixel); font-size:8px; color:var(--green); letter-spacing:1px; margin-bottom:12px; }
+    .avail-dot { width:10px; height:10px; border-radius:50%; background:var(--green); box-shadow:0 0 8px var(--green); animation:blink 1.2s step-end infinite; }
+
+    /* Social links */
+    .soc-links { display:flex; flex-direction:column; gap:10px; margin-top:20px; }
+
+    /* FAQ */
+    .faq-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:56px; }
+    .faq-card { background:rgba(13,11,30,0.9); border:1px solid rgba(0,229,255,0.14); border-radius:6px; padding:20px; transition:all 0.25s; }
+    .faq-card:hover { border-color:var(--cyan); background:rgba(0,229,255,0.04); transform:translateY(-3px); }
+    .faq-q { font-family:var(--pixel); font-size:8px; color:var(--yellow); letter-spacing:1px; line-height:1.6; margin-bottom:8px; }
+    .faq-a { font-size:14px; color:var(--muted); line-height:1.7; }
+
+    /* Success */
+    #form-success { display:none; text-align:center; padding:48px 20px; }
+    #form-success .suc-icon { font-size:50px; margin-bottom:16px; }
+    #form-success h3 { font-family:var(--pixel); font-size:16px; color:var(--green); letter-spacing:2px; margin-bottom:10px; text-shadow:0 0 12px var(--green); }
+    #form-success p { font-size:15px; color:var(--muted); }
+
+    @media(max-width:768px){
+      .contact-layout{grid-template-columns:1fr;}
+      .faq-grid{grid-template-columns:1fr;}
+    }
+  </style>
+</head>
+<body>
+  <div class="stars"></div><div class="stars2"></div>
+  <div class="orb orb-a"></div><div class="orb orb-b"></div><div class="orb orb-c"></div>
+  <div class="page-overlay" id="page-overlay"></div>
+
+  <nav id="navbar">
+    <div class="nav-logo"><span class="logo-icon">▶</span> ARKHAN.EXE</div>
+    <ul class="nav-menu">
+      <li><a href="index.html"    class="nav-link">Home</a></li>
+      <li><a href="about2.html"    class="nav-link">About</a></li>
+      <li><a href="skills2.html"   class="nav-link">Skills</a></li>
+      <li><a href="projects2.html" class="nav-link">Projects</a></li>
+      <li><a href="contact2.html"  class="nav-link active">Contact</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </nav>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="index.html"    class="nav-link">Home</a>
+    <a href="about2.html"    class="nav-link">About</a>
+    <a href="skills2.html"   class="nav-link">Skills</a>
+    <a href="projects2.html" class="nav-link">Projects</a>
+    <a href="contact2.html"  class="nav-link active">Contact</a>
+  </div>
+
+  <div class="page-hero">
+    <div class="page-eyebrow">// STAGE 05</div>
+    <h1 class="page-title"><span class="t1">INSERT</span> <span class="t2">COIN</span> <span class="t3">TO PLAY</span></h1>
+    <p class="page-sub">Punya proyek atau ide seru? Kirim pesan dan mari kita mulai quest bersama! 🎮</p>
+  </div>
+
+  <div class="page-wrap" style="padding-bottom:0;">
+
+    <div class="contact-layout">
+
+      <!-- FORM -->
+      <div class="game-window reveal delay-1">
+        <div class="win-bar">
+          <span class="wdot r"></span><span class="wdot y"></span><span class="wdot g"></span>
+          <span class="wfname">send_message.exe</span>
+        </div>
+        <div style="padding:24px;">
+
+          <!-- Form -->
+          <div id="contact-form">
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">NAMA</label>
+                <input class="form-input" type="text" id="fname" placeholder="Nama kamu..."/>
+              </div>
+              <div class="form-group">
+                <label class="form-label">EMAIL</label>
+                <input class="form-input" type="email" id="femail" placeholder="email@kamu.com"/>
+              </div>
+              <div class="form-group full">
+                <label class="form-label">SUBJEK</label>
+                <input class="form-input" type="text" id="fsubject" placeholder="Tentang apa?"/>
+              </div>
+              <div class="form-group full">
+                <label class="form-label">PESAN</label>
+                <textarea class="form-textarea" id="fmessage" placeholder="Tulis pesanmu di sini... 🎮"></textarea>
+              </div>
+            </div>
+            <div style="margin-top:16px;">
+              <button class="btn-game btn-cyan" style="width:100%;text-align:center;display:block;" onclick="handleSend()">
+                [ KIRIM PESAN ▶ ]
+              </button>
+            </div>
+          </div>
+
+          <!-- Success state -->
+          <div id="form-success">
+            <div class="suc-icon">✅</div>
+            <h3>QUEST ACCEPTED!</h3>
+            <p>Pesan kamu sudah diterima. Saya akan membalas secepatnya — stay tuned! 🎮</p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- INFO KANAN -->
+      <div class="reveal delay-2">
+        <!-- Availability -->
+        <div class="info-card" style="margin-bottom:14px;border-color:rgba(0,255,136,0.25);background:rgba(0,255,136,0.04);">
+          <div class="avail-badge"><div class="avail-dot"></div> AVAILABLE NOW</div>
+          <div style="font-family:var(--pixel);font-size:12px;color:var(--white);letter-spacing:1px;margin-bottom:8px;">SIAP BERKOLABORASI</div>
+          <div style="font-size:14px;color:var(--muted);line-height:1.7;">Terbuka untuk proyek freelance, kolaborasi, atau diskusi ide baru. Response time: dalam 24 jam.</div>
+        </div>
+
+        <!-- Kontak info -->
+        <div style="font-family:var(--pixel);font-size:8px;color:var(--cyan);letter-spacing:2px;margin-bottom:12px;text-shadow:0 0 8px var(--cyan);">// FIND ME HERE</div>
+        <div class="soc-links">
+          <a href="mailto:arkhanalhakim467@gmail.com" class="soc-link">
+            <div class="soc-ico">📧</div>
+            <div><div style="font-family:var(--pixel);font-size:7px;color:var(--muted);letter-spacing:1px;margin-bottom:3px;">EMAIL</div><div>arkhanalhakim467@gmail.com</div></div>
+            <div class="soc-arrow">▶</div>
+          </a>
+          <a href="#" class="soc-link">
+            <div class="soc-ico">💼</div>
+            <div><div style="font-family:var(--pixel);font-size:7px;color:var(--muted);letter-spacing:1px;margin-bottom:3px;">LINKEDIN</div><div>https://www.linkedin.com/in/arkhan-al-hakim-larabe-118731400?utm_source=share_via&utm_content=profile&utm_medium=member_ios</div></div>
+            <div class="soc-arrow">▶</div>
+          </a>
+          <a href="#" class="soc-link">
+            <div class="soc-ico">🐙</div>
+            <div><div style="font-family:var(--pixel);font-size:7px;color:var(--muted);letter-spacing:1px;margin-bottom:3px;">GITHUB</div><div>https://github.com/juken8000</div></div>
+            <div class="soc-arrow">▶</div>
+          </a>
+          <a href="#" class="soc-link">
+            <div class="soc-ico">📸</div>
+            <div><div style="font-family:var(--pixel);font-size:7px;color:var(--muted);letter-spacing:1px;margin-bottom:3px;">INSTAGRAM</div><div>https://www.instagram.com/arknalhkl_?igsh=dmRiemptbGNhaWNl&utm_source=qr</div></div>
+            <div class="soc-arrow">▶</div>
+          </a>
+        </div>
+
+        <!-- Lokasi -->
+        <div class="info-card" style="margin-top:14px;">
+          <div class="info-card-title">📍 LOKASI</div>
+          <div class="info-card-val neon-cyan">LAMPUNG, INDONESIA</div>
+          <div class="info-card-sub">WIB (UTC+7) · Remote & Onsite</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="section-header reveal">
+      <div class="section-tag">// HELP CENTER</div>
+      <h2 class="section-title">FAQ <span class="neon-yellow">?</span></h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="faq-grid">
+      <div class="faq-card reveal delay-1">
+        <div class="faq-q">BERAPA LAMA PENGERJAAN?</div>
+        <div class="faq-a">Tergantung kompleksitas. Landing page sederhana 3–5 hari, website lengkap 1–3 minggu.</div>
+      </div>
+      <div class="faq-card reveal delay-2">
+        <div class="faq-q">APAKAH ADA REVISI?</div>
+        <div class="faq-a">Ya! Termasuk revisi sesuai kesepakatan sampai kamu puas dengan hasilnya.</div>
+      </div>
+      <div class="faq-card reveal delay-3">
+        <div class="faq-q">BISA KERJA REMOTE?</div>
+        <div class="faq-a">Tentu! Saya biasa bekerja remote via WhatsApp, email, atau platform lain sesuai kebutuhan.</div>
+      </div>
+      <div class="faq-card reveal delay-4">
+        <div class="faq-q">TEKNOLOGI APA YANG DIPAKAI?</div>
+        <div class="faq-a">HTML, CSS, JavaScript, Tailwind CSS, dan Figma untuk desain. Bisa disesuaikan proyek.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Game Over Band -->
+  <div style="position:relative;z-index:10;text-align:center;padding:0 40px 60px;" class="reveal">
+    <div style="font-family:var(--pixel);font-size:9px;color:var(--yellow);letter-spacing:2px;margin-bottom:6px;text-shadow:0 0 8px var(--yellow);">🎮 THANKS FOR VISITING!</div>
+    <div style="font-family:var(--pixel);font-size:8px;color:rgba(240,234,255,0.25);letter-spacing:2px;margin-bottom:24px;">INSERT COIN TO CONTINUE...</div>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+      <a href="projects2.html" class="btn-game btn-cyan">[ LIHAT PROYEK ]</a>
+      <a href="about2.html"    class="btn-game btn-purple">[ ABOUT ME ]</a>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-logo">▶ ARKHAN.EXE</div>
+    <div class="footer-copy">© 2025 ARKHAN AL HAKIM LARABE</div>
+    <div class="footer-links"><a href="about2.html">About</a><a href="projects2.html">Projects</a><a href="contact2.html">Contact</a></div>
+  </footer>
+
+  <script src="porto2.js"></script>
+</body>
+</html>
